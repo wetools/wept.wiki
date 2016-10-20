@@ -34,4 +34,12 @@ find . -type f -name '*.js' -not -path "./node_modules/*" -not -path "./modified
 
 Mac 用户可参考 [文件保存后自动刷新微信小程序](https://segmentfault.com/a/1190000007005666)，该方案使用 apple script 所以仅 Mac 可用，推荐使用支持热更新的 [wept](https://github.com/chemzqm/wept)
 
+## 小程序支持 es6 吗？
+
+官方 IDE 101100 已经支持 es6 语法，可以放心使用。[wept](https://github.com/chemzqm/wept) 0.3.0 开始也加入了 es6 的支持
+
+## 如何让小程序支持 less/sass？
+
+官方 IDE 暂时还没有提供 less 和 sass 等 css 预编译器支持，不建议使用。
+
 **欢迎补充~**
