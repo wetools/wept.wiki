@@ -30,10 +30,6 @@ find . -type f -name '*.js' -not -path "./node_modules/*" -not -path "./modified
 ```
 注释掉文件 `app/dist/app.js` 44 行和 `app/dist/components/simulator/webviewbody.js` 149 行preventDefault 调用。101100 版本还需要修改 package.json 文件，去掉 --disable-devtools。最后重启开发者工具即可。
 
-## 如何让文件保存后自动刷新小程序？
-
-Mac 用户可参考 [文件保存后自动刷新微信小程序](https://segmentfault.com/a/1190000007005666)，该方案使用 apple script 所以仅 Mac 可用，推荐使用支持热更新的 [wept](https://github.com/chemzqm/wept)
-
 ## 小程序支持 es6 吗？
 
 官方 IDE 101100 已经支持 es6 语法，可以放心使用。[wept](https://github.com/chemzqm/wept) 0.3.0 开始也加入了 es6 的支持
