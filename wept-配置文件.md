@@ -17,3 +17,5 @@ wept 0.4.2 版本中添加了代理配置的支持，开发者可以在项目根
 ```
 
 详情可参考 https://github.com/koichik/node-tunnel 这个模块。
+
+如果你有查看或者修改 http 的需求，可以考虑使用 https://mitmproxy.org/ 这个工具来启动代理。
