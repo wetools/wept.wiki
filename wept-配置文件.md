@@ -6,10 +6,10 @@ wept 0.4.2 版本中添加了代理配置的支持，开发者可以在项目根
 ``` json
 {
   "proxy": {
-    "host": "localhost", // 默认 localhost
-    "port": 8090 // 默认 80
-    "proxyAuth": "user:password", // 可选 basicAuth
-    "headers": { // 可选请求头部 
+    "host": "localhost", # 默认 localhost
+    "port": 8090 # 默认 80
+    "proxyAuth": "user:password", # 可选 basicAuth
+    "headers": { # 可选请求头部 
       "User-Agent": "Node"  
     }
   }
