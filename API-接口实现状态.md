@@ -6,7 +6,7 @@ WEPT 尽最大努力兼容小程序的官方接口，如果你发现哪个接口
 
 * ✓ 微信登录：目前返回同官方 IDE 无 appid 状态一致，为模拟返回
 * ✓ 获取用户信息接口：返回测试用数据
-* ✓ 发起支付：目前实现的是没做任何判定的模拟接口
+* ✓ 发起支付：没做任何判定的模拟接口
 * ✓ 设置界面标题
 * ✓ 标题栏加载动画
 * ✓ 页面跳转，支持 `wx.navigateBack` 的 delta 参数
@@ -14,7 +14,6 @@ WEPT 尽最大努力兼容小程序的官方接口，如果你发现哪个接口
 * ✓ 创建动画
 * ✓ 创建 Canvas 绘画
 * ✓ 获取手机网络状态：默认返回 `WIFI`
-* ✓ 获取手机系统信息：除 version 和 model 字段外，其它从浏览器解析
 * ✓ 监听重力感应数据：支持 Safari mobile 等移动浏览器调试
 * ✓ 监听罗盘数据：支持 Safari mobile 等移动浏览器调试
 * ✓ request 请求接口，使用后端代理转发，避免 CORS 限制
@@ -27,20 +26,19 @@ WEPT 尽最大努力兼容小程序的官方接口，如果你发现哪个接口
 * ✓ 音频播放控制：需要浏览器支持 html5 Audio API
 * ✓ 背景音乐控制：需要浏览器支持 html5 Audio API
 * ✓ 获取当前位置：需要浏览器支持 html5 location API
-* ✓ 使用原生地图查看位置
-* ✓ storage 同步 API：因为页面没有本地文件 API，所以使用了 localStorage 进行保存
-* ✓ storage 异步 API：同上
+* ✓ 使用地图查看位置 `wx.openLocation`
+* ✓ 使用地图选择位置 `wx.chooseLocation`
+* ✓ storage 所有同步 API：因为页面没有本地文件 API，所以使用了 localStorage 进行保存，大小限制为 5MB
+* ✓ storage 所有异步 API：同上
 * ✓ `wx.getSavedFileList` `wx.getSavedFileInfo` `wx.removeSavedFile`, wept 使用后台保存文件，所以需发起 http 请求，API 使用方式与官方一致
-* ✓ `wx.openDocument` 调用后弹窗提醒（没有 native 环境，所以无法真正打开）
-* ✓ `wx.removeStorage` `wx.removeStorageSync` `wx.getStorageInfo` `wx.getStorageInfoSync`，wept 使用 localStorage 保存数据， 大小限制为 5MB， 使用方式与官方一致
-* ✓ `wx.showToast` `wx.hideToast` `wx.showModal` `wx.showActionSheet` wept 使用自己的实现，使用方式与官方一致
-* ✓ `wx.chooseLocation` 选择地理位置
+* ✓ `wx.openDocument` 调用后弹窗提醒，同官方工具
+* ✓ 交互 API：`wx.showToast` `wx.hideToast` `wx.showModal` `wx.showActionSheet`
 * ✓ `wx.getImageInfo` 获取图片信息
-* ✓ `wx.getSystemInfoSync ` 同步获取系统信息
+* ✓ `wx.getSystemInfoSync` `wx.getSystemInfo` 获取系统信息
 * ✓ `wx.makePhoneCall` 打电话，wept 弹出一个 confirm 窗口
 * ✓ `wx.canvasToTempFilePath` 保存 canvas 为临时文件，wept 会生成一个 blob url 传递给 `res.filePath`
-* ✓ `wx.checkSession` 检测登录状态，wept 没有登录，只会回调 `success` 接口
+* ✓ `wx.checkSession` 检测登录状态，wept 没有登录，永远按成功处理
 * ✓ `wx.createAudioContext` 音频组件控制 API
-* ✓ `wx. createVideoContext` 视频组件控制 API
+* ✓ `wx.createVideoContext` 视频组件控制 API
 
 没有特别说明的表示与官方 IDE 无差别。
