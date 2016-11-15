@@ -37,6 +37,7 @@ find . -type f -name '*.js' -not -path "./node_modules/*" -not -path "./modified
 ## 如何让小程序支持 less/sass？
 
 官方 IDE 暂时还没有提供 less 和 sass 等 css 预编译器支持，不建议使用。
+官方 102800 已开始支持 css 的 `@import` 语法，推荐使用， 推荐参考 [weui-wxss](https://github.com/weui/weui-wxss) 进行 wxss 模块化。
 
 ## 微信小程序能当成app的客户端使用吗？
 
