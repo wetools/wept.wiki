@@ -1,8 +1,10 @@
 WEPT 尽最大可能使用官方的 service 层和 view 层代码，为了支持热更新等功能，对源码进行了一些改动：
 
-ViewBridge.js
+### `ViewBridge.js` 对应官方 `/app.nw/app/dist/inject/jweixindebug.js` 文件
 
-使用 parent.postMessage 在 iframe 之间通讯（官方使用的是 contentScript 方式）
+* 使用 parent.postMessage 在 iframe 之间通讯（官方使用的是 contentScript 方式）
+
+``` diff
 55c55
 <       o.comefrom = "webframe", o.webviewID = A.webviewID, o = JSON.parse(JSON.stringify(o)), window.parent.postMessage(o, "*")
 ---
@@ -11,10 +13,14 @@ ViewBridge.js
 <       o = JSON.parse(JSON.stringify(o)), window.parent.postMessage(o, "*")
 ---
 >       o = JSON.parse(JSON.stringify(o)), window.postMessage(o, "*")
-view.js
+```
 
-官方版 DOMContentReady setTimeout 时间过长，改为 100ms
-修复 invokeCanvasToDataUrl_ 无法使用的 bug
+### `view.js` 对应官方 `WeappVendor/WAWebview.js` 文件
+
+* 官方版 DOMContentReady setTimeout 时间过长，改为 100ms
+* 修复 `invokeCanvasToDataUrl_` 无法使用的 bug
+
+``` diff
 612c612
 <         }, 100)
 ---
@@ -25,11 +31,15 @@ view.js
 ---
 >       }), WeixinJSBridge.subscribe("invokeCanvasToDataUrl", function() {
 >         var t = e.$.canvas.toDataURL().replace(/^data:image\/(jpg|png);base64,/, "");
-bridge.js
+```
 
-使用 parent.postMessage 在 iframe 之间通讯（官方使用的是 contentScript 方式）
-XMR 请求使用后台 /remoteProxy 转发
-添加 onCompassChange & onAccelerometerChange 支持
+### `bridge.js` 对应官方 `app.nw/app/dist/weapp/appservice/asdebug.js` 文件
+
+* 使用 parent.postMessage 在 iframe 之间通讯（官方使用的是 contentScript 方式）
+* XMR 请求使用后台 /remoteProxy 转发
+* 添加 onCompassChange & onAccelerometerChange 支持
+
+``` diff
 201c197
 <         t.to = "backgroundjs", t.comefrom = "webframe", t.command = "COMMAND_FROM_ASJS", t.appid = a, t.appname = u, t.apphash = s, t.webviewID = l, window.parent.postMessage(t, "*")
 ---
@@ -47,17 +57,20 @@ XMR 请求使用后台 /remoteProxy 转发
 >         a.open(u, t.url, !0), a.onreadystatechange = function() {
 683d676
 <         a.setRequestHeader('X-Remote', t.url)
-service.js
+```
 
-添加 Reload 函数，局部变量：f l a s u
+## `service.js`  对应官方 `WeappVendor/WAService.js` 文件
 
-f 为所有页面对象缓存，查找 delete f[e.webviewId]
-l 为当前页面对象缓存，查找 l = {page: o, webviewId: t, route: e}
-a 为页面实例化函数，查找 var o = new a.default(r, t, e);
-s 为通知模块，查找 ((0, s.warn)("Page route 错误",
-u 负责保存一些静态变量，查找 (0, s.publish)(u.UPDATE_APP_DATA))
-保存之前的 url 参数到 f 数组内对象的 __query__
+* 添加 Reload 函数，局部变量：f l a s u
+  * `f` 为所有页面对象缓存，查找 `delete f[e.webviewId]`
+  * `l` 为当前页面对象缓存，查找 `l = {page: o, webviewId: t, route: e}`
+  * `a` 为页面实例化函数，查找 `var o = new a.default(r, t, e);`
+  * `s` 为通知模块，查找 `((0, s.warn)("Page route 错误",`
+  * `u` 负责保存一些静态变量，查找 `(0, s.publish)(u.UPDATE_APP_DATA))`
 
+* 保存之前的 url 参数到 `f` 数组内对象的 `__query__`
+
+``` diff
 2622,2667c2622
 <       },
 <       window.Reload = function (obj) {
@@ -110,3 +123,4 @@ u 负责保存一些静态变量，查找 (0, s.publish)(u.UPDATE_APP_DATA))
 <         var query = Object.assign({}, n);
 2677d2630
 <           __query__: query,
+```
