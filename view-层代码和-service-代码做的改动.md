@@ -3,17 +3,20 @@ WEPT 尽最大可能使用官方的 service 层和 view 层代码，为了支持
 ### `ViewBridge.js` 对应官方 `/app.nw/app/dist/inject/jweixindebug.js` 文件
 
 * 使用 parent.postMessage 在 iframe 之间通讯（官方使用的是 contentScript 方式）
+* 去除 parent == self 判定
 
-``` diff
-55c55
-<       o.comefrom = "webframe", o.webviewID = A.webviewID, o = JSON.parse(JSON.stringify(o)), window.postMessage(o, "*")
+63c63
+<       i.comefrom = "webframe", i.webviewID = f.webviewID, i = JSON.parse(JSON.stringify(i)), window.parent.postMessage(i, "*")
 ---
->       o.comefrom = "webframe", o.webviewID = A.webviewID, o = JSON.parse(JSON.stringify(o)), window.parent.postMessage(o, "*")
-371c371
-<       o = JSON.parse(JSON.stringify(o)), window.postMessage(o, "*")
+>       i.comefrom = "webframe", i.webviewID = f.webviewID, i = JSON.parse(JSON.stringify(i)), window.postMessage(i, "*")
+362c362
+<         A.isWeapp && (A.isAndroid || A.isiPhone) &&  window.__wxConfig && window.__wxConfig.window && window.__wxConfig.window.enablePullDownRefresh && (E = e, a(), r(), d())
 ---
->       o = JSON.parse(JSON.stringify(o)), window.parent.postMessage(o, "*")
-```
+>         A.isWeapp && (A.isAndroid || A.isiPhone) && window.parent === self && window.__wxConfig && window.__wxConfig.window && window.__wxConfig.window.enablePullDownRefresh && (E = e, a(), r(), d())
+492c492
+<       i = JSON.parse(JSON.stringify(i)), window.parent.postMessage(i, "*")
+---
+>       i = JSON.parse(JSON.stringify(i)), window.postMessage(i, "*")
 
 ### `view.js` 对应官方 `WeappVendor/WAWebview.js` 文件
 
@@ -36,27 +39,59 @@ WEPT 尽最大可能使用官方的 service 层和 view 层代码，为了支持
 * 使用 parent.postMessage 在 iframe 之间通讯（官方使用的是 contentScript 方式）
 * XMR 请求使用后台 /remoteProxy 转发
 * 添加 onCompassChange & onAccelerometerChange 支持
+* 去除域名和 tls 验证
 
 ``` diff
-14a15
-> 
-197c198
-<         t.to = "backgroundjs", t.comefrom = "webframe", t.command = "COMMAND_FROM_ASJS", t.appid = a, t.appname = u, t.apphash = s, t.webviewID = l, window.postMessage(t, "*")
+201c201
+<         t.to = "backgroundjs", t.comefrom = "webframe", t.command = "COMMAND_FROM_ASJS", t.appid = a, t.appname = u, t.apphash = s, t.webviewID = f, window.parent.postMessage(t, "*")
 ---
->         t.to = "backgroundjs", t.comefrom = "webframe", t.command = "COMMAND_FROM_ASJS", t.appid = a, t.appname = u, t.apphash = s, t.webviewID = l, window.parent.postMessage(t, "*")
-207c208
-<         e.to = "contentscript", e.comefrom = "webframe", e.webviewID = l, window.postMessage(e, "*")
+>         t.to = "backgroundjs", t.comefrom = "webframe", t.command = "COMMAND_FROM_ASJS", t.appid = a, t.appname = u, t.apphash = s, t.webviewID = f, window.postMessage(t, "*")
+211c211
+<         e.to = "contentscript", e.comefrom = "webframe", e.webviewID = f, window.parent.postMessage(e, "*")
 ---
->         e.to = "contentscript", e.comefrom = "webframe", e.webviewID = l, window.parent.postMessage(e, "*")
-438a440,441
->         onCompassChange: [],
->         onAccelerometerChange: [],
-666c669
-<         a.open(u, t.url, !0), a.onreadystatechange = function() {
+>         e.to = "contentscript", e.comefrom = "webframe", e.webviewID = f, window.postMessage(e, "*")
+449,450d448
+<         onCompassChange: [],
+<         onAccelerometerChange: [],
+674c672
+<         s.open(f, '/remoteProxy', !0), s.onreadystatechange = function() {
 ---
->         a.open(u, '/remoteProxy', !0), a.onreadystatechange = function() {
-676a680
->         a.setRequestHeader('X-Remote', t.url)
+>         s.open(f, t.url, !0), s.onreadystatechange = function() {
+678d675
+<             s.setRequestHeader('X-Remote', t.url)
+779c776,783
+<       return true
+---
+>       if (a["default"].isTourist() || !__wxConfig.urlCheck) return !0;
+>       if (0 !== e.indexOf("https://")) return !0;
+>       e = r(e);
+>       var t = u[e];
+>       if (void 0 === t) return u[e] = {}, !0;
+>       var n = !1,
+>         o = t.protocol;
+>       return o && (o = o.replace("TLS ", ""), n = parseFloat(o) >= 1.2), n
+796c800,818
+<       return console.warn('WEPT 请求时不检查安全域名')
+---
+>       if (a["default"].isTourist()) return console.group(new Date + " 无 AppID 关联"), console.warn("工具未检查安全域名，更多请参考文档：https://mp.weixin.qq.com/debug/wxadoc/dev/api/network-request.html"), console.groupEnd(), !0;
+>       if (!__wxConfig.urlCheck) return console.group(new Date + " 配置中关闭 URL 校验"), console.warn("开发者主动关闭 URL 检查，工具未检查安全域名"), console.groupEnd(), !0;
+>       try {
+>         var n = function() {
+>           var n = [];
+>           n = "download" === t ? u.NetworkConfig.DownloadDomain : "upload" === t ? u.NetworkConfig.UploadDomain : "webscoket" === t ? u.NetworkConfig.WsRequestDomain : u.NetworkConfig.RequestDomain;
+>           for (var o = 0; o < n.length; o++)
+>             if (e && 0 === e.indexOf(n[o])) return {
+>               v: !0
+>             };
+>           var r = [];
+>           n.forEach(function(e) {
+>             r.push([e])
+>           }), console.group(new Date + " 合法域名校验出错"), console.error(" " + e + " 不在以下合法域名列表中，请参考文档：https://mp.weixin.qq.com/debug/wxadoc/dev/api/network-request.html"), console.table(r), console.groupEnd()
+>         }();
+>         if ("object" === ("undefined" == typeof n ? "undefined" : i(n))) return n.v
+>       } catch (o) {
+>         return console.error(o), !1
+>       }
 ```
 
 ## `service.js`  对应官方 `WeappVendor/WAService.js` 文件
