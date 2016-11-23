@@ -5,6 +5,7 @@ WEPT 尽最大可能使用官方的 service 层和 view 层代码，为了支持
 * 使用 parent.postMessage 在 iframe 之间通讯（官方使用的是 contentScript 方式）
 * 去除 parent == self 判定
 
+``` diff
 63c63
 <       i.comefrom = "webframe", i.webviewID = f.webviewID, i = JSON.parse(JSON.stringify(i)), window.parent.postMessage(i, "*")
 ---
@@ -17,6 +18,7 @@ WEPT 尽最大可能使用官方的 service 层和 view 层代码，为了支持
 <       i = JSON.parse(JSON.stringify(i)), window.parent.postMessage(i, "*")
 ---
 >       i = JSON.parse(JSON.stringify(i)), window.postMessage(i, "*")
+```
 
 ### `view.js` 对应官方 `WeappVendor/WAWebview.js` 文件
 
