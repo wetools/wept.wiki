@@ -1,3 +1,5 @@
+wept 0.6.9 中支持 `headers` 配置， 该配置会添加到原有 headers 中发送给真正的后台服务器。
+
 wept 0.6.0 中支持关闭 babel 编译，需要在项目根目录下添加 `wept.json` 文件，加入：
 
 ``` json
